@@ -7,7 +7,7 @@ Roll the dice and compete with your friend — first to reach the target score w
 
 📸 Preview
 
-()
+( https://zahra-azizi-dev.github.io/dice/)
 
 
 ✨ Features
