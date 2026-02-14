@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/master.css">
+</head>
+
+<body>
+    <div class="maingame">
+        <h1>Roll A Dice Game</h1>
+        <h2>Instructions:
+            First Player to reach a sum of 50 wins.</h2>
+        <div class="pll">
+            <div class="pg" id="pg">
+                <h4>player1</h4>
+                <span>number</span>
+            </div>
+            <div class="pg" id="pg">
+                <h4>player2</h4>
+                <span>number</span>
+            </div>
+        </div>
+        <button class="btn" id="roll">rolle dice</button>
+        <button class="btn" id="reset">new game</button>
+        <!-- <button class="btn">double dice</button> -->
+    </div>
+    <div class="scene">
+        <div class="dice show-1" id="dice">
+
+            <div class="face one">
+                <span class="dot center"></span>
+            </div>
+
+            <div class="face two">
+                <span class="dot tl"></span>
+                <span class="dot br"></span>
+            </div>
+
+            <div class="face three">
+                <span class="dot tl"></span>
+                <span class="dot center"></span>
+                <span class="dot br"></span>
+            </div>
+
+            <div class="face four">
+                <span class="dot tl"></span>
+                <span class="dot tr"></span>
+                <span class="dot bl"></span>
+                <span class="dot br"></span>
+            </div>
+
+            <div class="face five">
+                <span class="dot tl"></span>
+                <span class="dot tr"></span>
+                <span class="dot center"></span>
+                <span class="dot bl"></span>
+                <span class="dot br"></span>
+            </div>
+
+            <div class="face six">
+                <span class="dot tl"></span>
+                <span class="dot ml"></span>
+                <span class="dot bl"></span>
+                <span class="dot tr"></span>
+                <span class="dot mr"></span>
+                <span class="dot br"></span>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+<script>
+    let dice = document.getElementById('dice')
+    let scoreply1 = document.querySelectorAll('.pg>span')[0]
+    let scoreply2 = document.querySelectorAll('.pg>span')[1]
+    let ply1 = document.querySelectorAll('.pg')[0]
+    let ply2 = document.querySelectorAll('.pg')[1]
+    let playerScore1 = 0
+    let playerScore2 = 0
+    let rollbtn = document.getElementById('roll')
+    let flag = 1
+
+
+    document.getElementById('roll').addEventListener('click', () => {
+        let numberDice = parseInt((Math.random() * 6) + 1)
+        console.log(numberDice)
+        dice.classList.remove(
+            'show-1',
+            'show-2',
+            'show-3',
+            'show-4',
+            'show-5',
+            'show-6'
+        )
+
+        dice.classList.add(`show-${numberDice}`)
+
+        setTimeout(() => {
+            if (flag % 2) {
+                // ply1.style.color = 'purple'
+                // ply2.style.color = 'black'
+                ply1.style.boxShadow = '0 0 10px purple'
+                ply2.style.boxShadow = 'none'
+                playerScore1 += numberDice
+                scoreply1.innerText = playerScore1
+                if (playerScore1 >= 50) {
+                    ply1.style.boxShadow = '0 0 10px green'
+                    ply2.style.boxShadow = 'none'
+                    scoreply1.innerText = 'you wine'
+                    rollbtn.disabled = true
+
+
+
+                }
+
+            } else {
+                // ply1.style.color = 'black'
+                // ply2.style.color = 'purple'
+                ply2.style.boxShadow = '0 0 10px purple'
+                ply1.style.boxShadow = 'none'
+
+                playerScore2 += numberDice
+                scoreply2.innerText = playerScore2
+                if (playerScore2 >= 50) {
+                    ply2.style.boxShadow = '0 0 10px green'
+                    ply1.style.boxShadow = 'none'
+                    scoreply2.innerText = 'you wine'
+                    rollbtn.disabled = true
+
+
+
+                }
+
+
+            } flag++
+
+        }, 1000)
+
+
+    })
+    document.getElementById('reset').addEventListener('click', () => {
+        playerScore1 = 0
+        playerScore2 = 0
+        scoreply1.innerText = 0
+        scoreply2.innerText = 0
+        ply1.style.boxShadow = 'none'
+        ply2.style.boxShadow = 'none'
+        flag = 1
+        rollbtn.disabled = false
+        dice.classList.remove(
+            'show-1',
+            'show-2',
+            'show-3',
+            'show-4',
+            'show-5',
+            'show-6'
+        )
+        dice.classList.add('show-1')
+
+
+
+    })
+</script>
+
+</html>
